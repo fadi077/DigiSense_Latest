@@ -1,15 +1,16 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-   
+  // Prevent builds from failing due to ESLint issues
   eslint: {
-    // This tells Next.js not to fail the build on ESLint errors
     ignoreDuringBuilds: true,
   },
+
+  // Example: whitelisting remote domain for next/image
   images: {
     remotePatterns: [
       {
-        protocol: 'https',
-        hostname: 'img.freepik.com',
+        protocol: "https",
+        hostname: "img.freepik.com",
       },
     ],
   },
