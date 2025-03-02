@@ -2,13 +2,15 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaClock } from "react-icons/fa";
+import {
+  FaPhoneAlt,
+  FaEnvelope,
+  FaMapMarkerAlt,
+  FaClock,
+} from "react-icons/fa";
 import { IoIosArrowDown } from "react-icons/io";
 import Image from "next/image";
 
-/* -----------------------------------------------------------------------------
-   MAIN PAGE: Combines ContactUs + Connecting (FAQ + Inline ContactForm)
------------------------------------------------------------------------------ */
 export default function Page() {
   return (
     <>
@@ -18,8 +20,8 @@ export default function Page() {
   );
 }
 
-/* -----------------------------------------------------------------------------
-   1) CONTACTUS COMPONENT
+/* -----------------------------------------------------------------------------  
+   1) CONTACTUS COMPONENT  
 ----------------------------------------------------------------------------- */
 function ContactUs() {
   const containerVariants = {
@@ -38,18 +40,11 @@ function ContactUs() {
     visible: {
       opacity: 1,
       y: 0,
-      transition: {
-        type: "spring",
-        stiffness: 100,
-      },
+      transition: { type: "spring", stiffness: 100 },
     },
     hover: {
       scale: 1.05,
-      transition: {
-        type: "spring",
-        stiffness: 400,
-        damping: 10,
-      },
+      transition: { type: "spring", stiffness: 400, damping: 10 },
     },
   };
 
@@ -63,15 +58,11 @@ function ContactUs() {
           scale: [1, 1.1, 1],
           rotate: [0, 5, 0],
         }}
-        transition={{
-          duration: 8,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
         className="absolute inset-0"
       >
-        <div className="absolute top-20 right-20 w-72 h-72 bg-white/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 left-20 w-96 h-96 bg-emerald-200/10 rounded-full blur-3xl"></div>
+        <div className="absolute top-20 right-20 w-72 h-72 bg-white/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-20 left-20 w-96 h-96 bg-emerald-200/10 rounded-full blur-3xl" />
       </motion.div>
 
       <div className="relative max-w-7xl mx-auto px-4 py-24">
@@ -103,8 +94,8 @@ function ContactUs() {
             transition={{ delay: 0.6 }}
             className="text-lg text-emerald-50/90 max-w-2xl mx-auto"
           >
-            Ready to transform your digital presence? We&apos;re here to help you
-            achieve your goals.
+            Ready to transform your digital presence? We&apos;re here to help
+            you achieve your goals.
           </motion.p>
         </motion.div>
 
@@ -150,15 +141,8 @@ function ContactUs() {
             >
               <motion.div
                 className="absolute -right-4 -bottom-4 w-24 h-24 bg-white/5 rounded-full blur-2xl"
-                animate={{
-                  scale: [1, 1.2, 1],
-                  opacity: [0.1, 0.2, 0.1],
-                }}
-                transition={{
-                  duration: 4,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
+                animate={{ scale: [1, 1.2, 1], opacity: [0.1, 0.2, 0.1] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               />
               <item.icon className="text-3xl text-emerald-300 mb-4 group-hover:scale-110 group-hover:rotate-6 transition-all duration-300" />
               <h3 className="text-xl font-semibold text-white mb-2 group-hover:text-emerald-200 transition-colors duration-300">
@@ -175,8 +159,8 @@ function ContactUs() {
   );
 }
 
-/* -----------------------------------------------------------------------------
-   2) CONNECTING COMPONENT (FAQ & Inline ContactForm)
+/* -----------------------------------------------------------------------------  
+   2) CONNECTING COMPONENT (FAQ & Inline ContactForm)  
 ----------------------------------------------------------------------------- */
 
 // Example FAQ array
@@ -213,7 +197,7 @@ const faqs = [
   },
 ];
 
-// Single FAQ item
+// Single FAQ item component
 function FAQItem({
   question,
   answer,
@@ -231,7 +215,9 @@ function FAQItem({
         className="w-full py-4 flex justify-between items-center text-left transition-all duration-300 hover:bg-gray-50 rounded-lg px-4"
         onClick={onClick}
       >
-        <span className="text-lg font-semibold text-gray-800">{question}</span>
+        <span className="text-lg font-semibold text-gray-800">
+          {question}
+        </span>
         <div
           className={`transform transition-transform duration-300 ${
             isOpen ? "rotate-180" : ""
@@ -262,7 +248,7 @@ function FAQItem({
 }
 
 /**
- * Connecting: includes FAQ and an inline ContactForm
+ * Connecting component: includes FAQ and an inline ContactForm.
  */
 function Connecting() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -357,21 +343,21 @@ function Connecting() {
   );
 }
 
-/* -----------------------------------------------------------------------------
-   CONTACT FORM COMPONENT (Inline) - Updated to POST to /api/contact
+/* -----------------------------------------------------------------------------  
+   CONTACT FORM COMPONENT (Inline) - Updated to POST to /api/contact and show a success banner  
 ----------------------------------------------------------------------------- */
 function ContactForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
 
     try {
-      // POST form data to your Next.js API route at /api/contact
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -379,12 +365,13 @@ function ContactForm() {
       });
 
       const data = await response.json();
-
       if (response.ok) {
-        alert("Thank you! Your message has been sent successfully.");
+        // Clear the form
         setName("");
         setEmail("");
         setMessage("");
+        // Show success banner
+        setSuccess(true);
       } else {
         alert(`Error: ${data.message || "Failed to send email."}`);
       }
@@ -397,59 +384,95 @@ function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      <div>
-        <label htmlFor="name" className="block text-gray-700 font-medium mb-2">
-          Your Name
-        </label>
-        <input
-          id="name"
-          type="text"
-          required
-          className="w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-400"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          disabled={loading}
-        />
-      </div>
+    <div className="relative">
+      <AnimatePresence>
+        {success && (
+          <motion.div
+            key="success-banner"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.5 }}
+            className="absolute inset-x-0 -top-16 z-10 mx-auto w-full max-w-2xl"
+          >
+            <div className="bg-gradient-to-r from-emerald-500 to-blue-500 text-white rounded-md p-4 shadow-lg flex items-center justify-between">
+              <p className="font-semibold">
+                Thank you! Your message has been sent successfully.
+              </p>
+              <button
+                onClick={() => setSuccess(false)}
+                className="ml-4 px-2 py-1 rounded-md bg-white/20 hover:bg-white/30 transition-colors"
+              >
+                Close
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-      <div>
-        <label htmlFor="email" className="block text-gray-700 font-medium mb-2">
-          Email
-        </label>
-        <input
-          id="email"
-          type="email"
-          required
-          className="w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-400"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          disabled={loading}
-        />
-      </div>
+      <form onSubmit={handleSubmit} className="space-y-6">
+        <div>
+          <label
+            htmlFor="name"
+            className="block text-gray-700 font-medium mb-2"
+          >
+            Your Name
+          </label>
+          <input
+            id="name"
+            type="text"
+            required
+            className="w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            disabled={loading}
+          />
+        </div>
 
-      <div>
-        <label htmlFor="message" className="block text-gray-700 font-medium mb-2">
-          Message
-        </label>
-        <textarea
-          id="message"
-          rows={4}
-          required
-          className="w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-400"
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          disabled={loading}
-        />
-      </div>
+        <div>
+          <label
+            htmlFor="email"
+            className="block text-gray-700 font-medium mb-2"
+          >
+            Email
+          </label>
+          <input
+            id="email"
+            type="email"
+            required
+            className="w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            disabled={loading}
+          />
+        </div>
 
-      <button
-        type="submit"
-        disabled={loading}
-        className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-gradient-to-r from-emerald-500 to-blue-500 text-white font-semibold hover:shadow-lg hover:-translate-y-[2px] transition-transform disabled:opacity-60 disabled:cursor-not-allowed"
-      >
-        {loading ? "Sending..." : "Submit"}
-      </button>
-    </form>
+        <div>
+          <label
+            htmlFor="message"
+            className="block text-gray-700 font-medium mb-2"
+          >
+            Message
+          </label>
+          <textarea
+            id="message"
+            rows={4}
+            required
+            className="w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            disabled={loading}
+          />
+        </div>
+
+        <button
+          type="submit"
+          disabled={loading}
+          className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-gradient-to-r from-emerald-500 to-blue-500 text-white font-semibold hover:shadow-lg hover:-translate-y-[2px] transition-transform disabled:opacity-60 disabled:cursor-not-allowed"
+        >
+          {loading ? "Sending..." : "Submit"}
+        </button>
+      </form>
+    </div>
   );
 }
