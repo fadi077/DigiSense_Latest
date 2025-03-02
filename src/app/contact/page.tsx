@@ -4,7 +4,8 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaClock } from "react-icons/fa";
 import { IoIosArrowDown } from "react-icons/io";
- 
+import Image from "next/image";
+
 /* -----------------------------------------------------------------------------
    MAIN PAGE: Combines ContactUs + Connecting (FAQ + Inline ContactForm)
 ----------------------------------------------------------------------------- */
@@ -295,9 +296,11 @@ function Connecting() {
           >
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/10 to-blue-500/10 rounded-2xl transform rotate-3"></div>
-              <img
+              <Image
                 src="https://img.freepik.com/free-vector/flat-design-illustration-customer-support_23-2148887720.jpg"
                 alt="Contact"
+                width={400}
+                height={400}
                 className="relative rounded-2xl shadow-lg w-full h-auto max-w-md mx-auto"
               />
             </div>
