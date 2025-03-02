@@ -1,4 +1,4 @@
-"use client"; // Because you're using useState/useEffect or framer-motion in a component
+"use client";  
 
 import { motion } from 'framer-motion';
  import Link from 'next/link';
