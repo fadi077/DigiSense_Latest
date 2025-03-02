@@ -301,7 +301,7 @@ export default function Work() {
                     <Image
                       src={item.image}
                       alt={item.title}
-                      width={16}
+                      width={300}
                       height={9}
                       className="object-cover transform group-hover:scale-105 transition-transform duration-500"
                     />
