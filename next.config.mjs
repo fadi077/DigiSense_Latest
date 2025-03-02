@@ -1,11 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Prevent builds from failing due to ESLint issues
   eslint: {
+    // Prevent builds from failing due to ESLint issues
     ignoreDuringBuilds: true,
   },
 
-  // Example: whitelisting remote domain for next/image
   images: {
     remotePatterns: [
       {
@@ -16,4 +15,4 @@ const nextConfig = {
   },
 };
 
-module.exports = nextConfig;
+export default nextConfig;
