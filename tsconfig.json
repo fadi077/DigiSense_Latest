@@ -24,6 +24,13 @@
       }
     ]
   },
-  "include": ["next-env.d.ts", "src"], // or "app" or something else for your source
-  "exclude": ["node_modules", ".next"] // exclude the build folder
+  "include": [
+    "next-env.d.ts",
+    "src",
+    ".next/types/**/*.ts"
+  ], // or "app" or something else for your source
+  "exclude": [
+    "node_modules",
+    ".next"
+  ] // exclude the build folder
 }

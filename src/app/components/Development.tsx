@@ -2,7 +2,7 @@
 
 "use client";
 import { FaDesktop, FaAndroid, FaApple, FaShoppingCart, FaPaintBrush, FaReact, FaLaravel, FaWordpress } from 'react-icons/fa';
-import OptimizedImage from './OptimizedImage';
+import Image from "next/image";
 
 export default function Development() {
   return (
@@ -11,9 +11,11 @@ export default function Development() {
         <div className="flex justify-center lg:justify-end relative">
           <div className="relative">
             {/* Main Image */}
-            <OptimizedImage
+            <Image
               src="https://img.freepik.com/free-vector/front-end-concept-illustration_114360-22213.jpg?t=st=1718268186~exp=1718271786~hmac=ba3cff253ff18518981f69b870209bdcafdcf50cc4e9306fbfc6372037cff942&w=740"
               alt="Design and Development Illustration"
+              width={550}
+              height={300}
               className="main-image max-w-full h-auto object-cover"
               priority={true}
             />
