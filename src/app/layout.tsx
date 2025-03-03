@@ -1,15 +1,15 @@
-// app/layout.tsx
+ 
 
 import { ReactNode } from 'react';
 import "./index.css"; // your Tailwind CSS file
 
-import Navbar from '../app/components/Navbar';  // or wherever your Navbar is
-import Footer from '../app/components/Footer';  // or wherever your Footer is
+import Navbar from '../app/components/Navbar';   
+import Footer from '../app/components/Footer';
 
 // (Optional) Provide metadata for the entire app
 export const metadata = {
-  title: 'My Next App',
-  description: 'An example Next.js application',
+  title: 'Digi Sense',
+  description: 'Digi Sense is a leading web-based agency specializing in innovative digital solutions. Our expert team offers comprehensive services in web development, digital marketing, and SEO strategies to elevate your online presence. Partner with us to transform your digital landscape and achieve measurable results',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
