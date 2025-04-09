@@ -1,47 +1,26 @@
-import { ReactNode } from 'react';
-import "./index.css"; // your Tailwind CSS file
-import Head from 'next/head';
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import "./index.css";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 
-import Navbar from '../app/components/Navbar';   
-import Footer from '../app/components/Footer';
+const inter = Inter({ subsets: ["latin"] });
 
-// (Optional) Provide metadata for the entire app
-export const metadata = {
-  title: 'Digi Sense',
-  description: 'Digi Sense is a leading web-based agency specializing in innovative digital solutions. Our expert team offers comprehensive services in web development, digital marketing, and SEO strategies to elevate your online presence. Partner with us to transform your digital landscape and achieve measurable results',
+export const metadata: Metadata = {
+  title: "Digisense - Digital Marketing Agency",
+  description: "Professional digital marketing services for your business",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+interface RootLayoutProps {
+  children: React.ReactNode;
+}
+
+export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en">
-      <Head>
-        <title>{metadata.title}</title>
-        <meta name="description" content={metadata.description} />
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            "name": "Digi Sense",
-            "url": "https://www.digisense.tech",
-            "logo": "https://www.digisense.tech/new-logo.png",
-            "contactPoint": {
-              "@type": "ContactPoint",
-              "telephone": "+923038087433",
-              "contactType": "Customer Service"
-            }
-          })}
-        </script>
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-L9Y09TPW7X"></script>
-        <script>
-          {`window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', 'G-L9Y09TPW7X');`}
-        </script>
-      </Head>
-      <body>
+      <body className={inter.className}>
         <Navbar />
-        <main>{children}</main>
+        {children}
         <Footer />
       </body>
     </html>

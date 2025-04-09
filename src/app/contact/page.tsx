@@ -9,7 +9,18 @@ import {
   FaClock,
 } from "react-icons/fa";
 import { IoIosArrowDown } from "react-icons/io";
-import Image from "next/image";
+
+interface ContactItem {
+  icon: React.ComponentType<{ className?: string }>;
+  title: string;
+  desc: string;
+  href: string;
+}
+
+interface FAQItem {
+  question: string;
+  answer: string;
+}
 
 export default function Page() {
   return (
@@ -47,6 +58,33 @@ function ContactUs() {
       transition: { type: "spring", stiffness: 400, damping: 10 },
     },
   };
+
+  const contactItems: ContactItem[] = [
+    {
+      icon: FaPhoneAlt,
+      title: "Call Us",
+      desc: "24/7 Available",
+      href: "tel:+923038087433",
+    },
+    {
+      icon: FaEnvelope,
+      title: "Email Us",
+      desc: "Quick Response",
+      href: "mailto:info@digisense.com",
+    },
+    {
+      icon: FaMapMarkerAlt,
+      title: "Location",
+      desc: "Sahiwal, Pakistan",
+      href: "https://maps.google.com",
+    },
+    {
+      icon: FaClock,
+      title: "Business Hours",
+      desc: "Mon - Fri: 9AM - 6PM",
+      href: "#",
+    },
+  ];
 
   return (
     <div className="relative w-full min-h-screen bg-gradient-to-br from-emerald-400 via-teal-500 to-blue-600">
@@ -105,32 +143,7 @@ function ContactUs() {
           animate="visible"
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12"
         >
-          {[
-            {
-              icon: FaPhoneAlt,
-              title: "Call Us",
-              desc: "24/7 Available",
-              href: "tel:+923038087433",
-            },
-            {
-              icon: FaEnvelope,
-              title: "Email Us",
-              desc: "Quick Response",
-              href: "mailto:info@digisense.com",
-            },
-            {
-              icon: FaMapMarkerAlt,
-              title: "Location",
-              desc: "Sahiwal, Pakistan",
-              href: "https://maps.google.com",
-            },
-            {
-              icon: FaClock,
-              title: "Business Hours",
-              desc: "Mon - Fri: 9AM - 6PM",
-              href: "#",
-            },
-          ].map((item, index) => (
+          {contactItems.map((item, index) => (
             <motion.a
               href={item.href}
               key={index}
@@ -163,8 +176,7 @@ function ContactUs() {
    2) CONNECTING COMPONENT (FAQ & Inline ContactForm)  
 ----------------------------------------------------------------------------- */
 
-// Example FAQ array
-const faqs = [
+const faqs: FAQItem[] = [
   {
     question: "What services do you offer?",
     answer:
@@ -197,18 +209,14 @@ const faqs = [
   },
 ];
 
-// Single FAQ item component
-function FAQItem({
-  question,
-  answer,
-  isOpen,
-  onClick,
-}: {
+interface FAQItemProps {
   question: string;
   answer: string;
   isOpen: boolean;
   onClick: () => void;
-}) {
+}
+
+function FAQItem({ question, answer, isOpen, onClick }: FAQItemProps) {
   return (
     <div className="border-b border-gray-200">
       <button
@@ -282,13 +290,6 @@ function Connecting() {
           >
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/10 to-blue-500/10 rounded-2xl transform rotate-3"></div>
-              <Image
-                src="https://img.freepik.com/free-vector/flat-design-illustration-customer-support_23-2148887720.jpg"
-                alt="Contact"
-                width={400}
-                height={400}
-                className="relative rounded-2xl shadow-lg w-full h-auto max-w-md mx-auto"
-              />
             </div>
           </motion.div>
 
@@ -346,14 +347,22 @@ function Connecting() {
 /* -----------------------------------------------------------------------------  
    CONTACT FORM COMPONENT (Inline) - Updated to POST to /api/contact and show a success banner  
 ----------------------------------------------------------------------------- */
+interface FormData {
+  name: string;
+  email: string;
+  message: string;
+}
+
 function ContactForm() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
+  const [formData, setFormData] = useState<FormData>({
+    name: "",
+    email: "",
+    message: "",
+  });
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
 
-  async function handleSubmit(e: React.FormEvent) {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
 
@@ -361,27 +370,30 @@ function ContactForm() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
+        body: JSON.stringify(formData),
       });
 
       const data = await response.json();
       if (response.ok) {
-        // Clear the form
-        setName("");
-        setEmail("");
-        setMessage("");
-        // Show success banner
+        setFormData({ name: "", email: "", message: "" });
         setSuccess(true);
       } else {
         alert(`Error: ${data.message || "Failed to send email."}`);
       }
-    } catch (err) {
-      console.error(err);
+    } catch (error) {
+      console.error(error);
       alert("An error occurred while sending the email.");
     } finally {
       setLoading(false);
     }
-  }
+  };
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
   return (
     <div className="relative">
@@ -420,11 +432,12 @@ function ContactForm() {
           </label>
           <input
             id="name"
+            name="name"
             type="text"
             required
             className="w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-400"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
+            value={formData.name}
+            onChange={handleChange}
             disabled={loading}
           />
         </div>
@@ -438,11 +451,12 @@ function ContactForm() {
           </label>
           <input
             id="email"
+            name="email"
             type="email"
             required
             className="w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-400"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            value={formData.email}
+            onChange={handleChange}
             disabled={loading}
           />
         </div>
@@ -456,11 +470,12 @@ function ContactForm() {
           </label>
           <textarea
             id="message"
+            name="message"
             rows={4}
             required
             className="w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-400"
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
+            value={formData.message}
+            onChange={handleChange}
             disabled={loading}
           />
         </div>
