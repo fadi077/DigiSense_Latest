@@ -31,7 +31,7 @@ function HeroSection() {
             transition={{ duration: 0.6 }}
           >
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              Let&aposs <span className="text-[#58cea4]">Collaborate</span> and<br />
+              Let&apos;s <span className="text-[#58cea4]">Collaborate</span> and<br />
               Create <span className="text-[#58cea4]">Your Next Big Thing</span>
             </h1>
             <p className="text-xl text-gray-700 mb-10">
