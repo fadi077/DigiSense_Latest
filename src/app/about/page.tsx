@@ -51,7 +51,7 @@ function Greatthings() {
         {particles.map((p, i) => (
           <motion.div
             key={i}
-            className="absolute w-1 h-1 bg-emerald-400/40 rounded-full"
+            className="absolute w-1 h-1 bg-[#58cea4]/40 rounded-full"
             initial={{
               x: p.x,
               y: p.y,
@@ -88,12 +88,12 @@ function Greatthings() {
               viewport={{ once: true }}
               className="mb-8"
             >
-              <h3 className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-emerald-600 text-lg font-bold uppercase tracking-wider mb-4">
+              <h3 className="text-transparent bg-clip-text bg-gradient-to-r from-[#58cea4] to-[#3b82f6] text-lg font-bold uppercase tracking-wider mb-4">
                 About Us
               </h3>
               <h2 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
                 We do great things
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-emerald-600">
+                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#58cea4] to-[#193a2e]">
                   together
                 </span>
               </h2>
@@ -135,8 +135,7 @@ function Greatthings() {
                   },
                 }}
               >
-                <div
-                  className="relative w-full aspect-[4/3] bg-white rounded-2xl shadow-xl overflow-hidden"
+                <div className="relative w-full aspect-[4/3] bg-white rounded-2xl shadow-xl overflow-hidden"
                   style={{
                     transformStyle: "preserve-3d",
                     perspective: "1000px",
@@ -144,7 +143,7 @@ function Greatthings() {
                   }}
                 >
                   {/* Front face */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-emerald-400/10 to-emerald-600/10 rounded-2xl backdrop-blur-xl p-6 shadow-xl border border-emerald-200/30">
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#58cea4]/10 to-[#3b82f6]/10 rounded-2xl backdrop-blur-xl p-6 shadow-xl border border-[#58cea4]/30">
                     <div className="grid grid-cols-2 gap-4 h-full">
                       {[
                         { title: "Experience", value: "5+ Years", icon: "⭐" },
@@ -160,7 +159,7 @@ function Greatthings() {
                           className="bg-white/40 rounded-xl p-4 flex flex-col items-center justify-center backdrop-blur-sm hover:bg-white/50 transition-colors duration-300 group"
                         >
                           <span className="text-2xl mb-2">{stat.icon}</span>
-                          <span className="text-2xl font-bold text-gray-800 mb-1 group-hover:text-emerald-600 transition-colors">
+                          <span className="text-2xl font-bold text-gray-800 mb-1 group-hover:text-[#58cea4] transition-colors">
                             {stat.value}
                           </span>
                           <span className="text-sm text-gray-600 font-medium">
@@ -215,8 +214,8 @@ function WhyChoose() {
     <div className="relative min-h-screen bg-gray-50 py-20 overflow-hidden">
       {/* Background decorative elements */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -right-1/4 -top-1/4 w-1/2 h-1/2 bg-gradient-to-br from-green-100 to-blue-100 rounded-full blur-3xl opacity-30"></div>
-        <div className="absolute -left-1/4 -bottom-1/4 w-1/2 h-1/2 bg-gradient-to-tr from-purple-100 to-blue-100 rounded-full blur-3xl opacity-30"></div>
+        <div className="absolute -right-1/4 -top-1/4 w-1/2 h-1/2 bg-gradient-to-br from-[#58cea4]/20 to-[#3b82f6]/20 rounded-full blur-3xl opacity-70"></div>
+        <div className="absolute -left-1/4 -bottom-1/4 w-1/2 h-1/2 bg-gradient-to-tr from-[#193a2e]/20 to-[#58cea4]/20 rounded-full blur-3xl opacity-70"></div>
       </div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -235,7 +234,7 @@ function WhyChoose() {
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
                 viewport={{ once: true }}
-                className="text-green-500 font-bold text-xl mb-4"
+                className="text-[#58cea4] font-bold text-xl mb-4"
               >
                 Why Choose Digi Sense?
               </motion.h2>
@@ -247,7 +246,7 @@ function WhyChoose() {
                 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight mb-6"
               >
                 Built on Trust.
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-blue-600">
+                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#58cea4] to-[#3b82f6]">
                   Driven by Innovation.
                 </span>
               </motion.h3>
@@ -271,7 +270,7 @@ function WhyChoose() {
               viewport={{ once: true }}
             >
               <Link href="/contact" className="inline-flex items-center group">
-                <span className="relative inline-flex items-center gap-2 px-8 py-4 font-semibold text-white rounded-full bg-gradient-to-r from-green-500 to-blue-600 hover:translate-y-[-2px] transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/30">
+                <span className="relative inline-flex items-center gap-2 px-8 py-4 font-semibold text-white rounded-full bg-gradient-to-r from-[#58cea4] to-[#3b82f6] hover:from-[#193a2e] hover:to-[#58cea4] hover:translate-y-[-2px] transition-all duration-300 hover:shadow-lg hover:shadow-[#58cea4]/30">
                   Get in Touch
                   <FaRocket className="text-lg transition-transform duration-300 group-hover:translate-x-1" />
                 </span>
@@ -298,7 +297,7 @@ function WhyChoose() {
                 className="relative group"
               >
                 <div className="relative z-10 p-8 bg-white rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300">
-                  <div className="inline-flex items-center justify-center w-12 h-12 mb-4 rounded-xl bg-gradient-to-br from-green-100 to-blue-100 text-green-500 group-hover:text-blue-600 transition-colors duration-300">
+                  <div className="inline-flex items-center justify-center w-12 h-12 mb-4 rounded-xl bg-gradient-to-br from-[#58cea4]/20 to-[#3b82f6]/20 text-[#58cea4] group-hover:text-[#3b82f6] transition-colors duration-300">
                     {feature.icon}
                   </div>
                   <h4 className="text-xl font-semibold text-gray-900 mb-2">
@@ -306,7 +305,7 @@ function WhyChoose() {
                   </h4>
                   <p className="text-gray-600">{feature.description}</p>
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-r from-green-500/20 to-blue-500/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-70 transition-opacity duration-300"></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-[#58cea4]/20 to-[#3b82f6]/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-70 transition-opacity duration-300"></div>
               </motion.div>
             ))}
           </motion.div>
@@ -328,7 +327,7 @@ function CoreValues() {
         "High ethical standards and transparency in all interactions build stakeholder trust.",
       stats: "100%",
       statsLabel: "Client Trust Rate",
-      color: "from-emerald-400 to-green-600",
+      color: "from-[#58cea4] to-[#193a2e]",
     },
     {
       icon: <FaUsers />,
@@ -337,7 +336,7 @@ function CoreValues() {
         "Our team delivers on promises, providing dependable services with years of expertise.",
       stats: "5+",
       statsLabel: "Years Combined Experience",
-      color: "from-amber-400 to-orange-600",
+      color: "from-[#3b82f6] to-[#58cea4]",
     },
     {
       icon: <FaChartLine />,
@@ -346,7 +345,7 @@ function CoreValues() {
         "We excel in all we do, exceeding expectations and achieving exceptional results.",
       stats: "95%",
       statsLabel: "Success Rate",
-      color: "from-blue-400 to-indigo-600",
+      color: "from-[#193a2e] to-[#3b82f6]",
     },
     {
       icon: <FaLightbulb />,
@@ -355,7 +354,7 @@ function CoreValues() {
         "Constantly evolving and adopting cutting-edge technologies to deliver modern solutions.",
       stats: "10+",
       statsLabel: "Innovation Awards",
-      color: "from-purple-400 to-pink-600",
+      color: "from-[#58cea4] to-[#193a2e]",
     },
     {
       icon: <FaHandshake />,
@@ -364,7 +363,7 @@ function CoreValues() {
         "Building lasting relationships through collaborative approach and dedicated support.",
       stats: "24/7",
       statsLabel: "Support Available",
-      color: "from-rose-400 to-red-600",
+      color: "from-[#3b82f6] to-[#58cea4]",
     },
     {
       icon: <FaRocket />,
@@ -373,7 +372,7 @@ function CoreValues() {
         "Quick turnaround times without compromising on quality or attention to detail.",
       stats: "2x",
       statsLabel: "Faster Than Average",
-      color: "from-cyan-400 to-teal-600",
+      color: "from-[#193a2e] to-[#3b82f6]",
     },
   ];
 
@@ -402,8 +401,8 @@ function CoreValues() {
     <div className="relative py-24 bg-gray-50 overflow-hidden">
       {/* Background Elements */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute w-96 h-96 -top-48 -left-48 bg-gradient-to-br from-blue-50 to-blue-100 rounded-full blur-3xl opacity-70"></div>
-        <div className="absolute w-96 h-96 -bottom-48 -right-48 bg-gradient-to-br from-green-50 to-green-100 rounded-full blur-3xl opacity-70"></div>
+        <div className="absolute w-96 h-96 -top-48 -left-48 bg-gradient-to-br from-[#58cea4]/10 to-[#3b82f6]/10 rounded-full blur-3xl opacity-70"></div>
+        <div className="absolute w-96 h-96 -bottom-48 -right-48 bg-gradient-to-br from-[#193a2e]/10 to-[#58cea4]/10 rounded-full blur-3xl opacity-70"></div>
       </div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -416,7 +415,7 @@ function CoreValues() {
         >
           <h2 className="text-5xl font-bold text-gray-900 mb-6">
             What Clients{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-green-600">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#58cea4] to-[#3b82f6]">
               Value Most
             </span>{" "}
             About Us
@@ -459,7 +458,7 @@ function CoreValues() {
                 </div>
 
                 {/* Hover Effect Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-green-500/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-[#58cea4]/5 to-[#3b82f6]/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               </div>
 
               {/* Background Glow Effect */}
@@ -480,7 +479,7 @@ function CoreValues() {
         >
           <Link href="/contact" className="inline-block">
             <motion.button
-              className="inline-flex items-center gap-2 px-8 py-4 text-lg font-semibold text-white bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-full hover:shadow-lg hover:shadow-emerald-500/30 transition-all duration-300 hover:-translate-y-1"
+              className="inline-flex items-center gap-2 px-8 py-4 text-lg font-semibold text-white bg-gradient-to-r from-[#58cea4] to-[#3b82f6] rounded-full hover:from-[#193a2e] hover:to-[#58cea4] hover:shadow-lg hover:shadow-[#58cea4]/30 transition-all duration-300 hover:-translate-y-1"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >

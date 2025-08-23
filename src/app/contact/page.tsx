@@ -1,493 +1,416 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  FaPhoneAlt,
-  FaEnvelope,
-  FaMapMarkerAlt,
-  FaClock,
+import { motion } from "framer-motion";
+import { 
+  FaPhoneAlt, 
+  FaEnvelope, 
+  FaWhatsapp, 
+  FaCheckCircle, 
+  FaPaperPlane
 } from "react-icons/fa";
-import { IoIosArrowDown } from "react-icons/io";
-
-interface ContactItem {
-  icon: React.ComponentType<{ className?: string }>;
-  title: string;
-  desc: string;
-  href: string;
-}
-
-interface FAQItem {
-  question: string;
-  answer: string;
-}
-
+ 
 export default function Page() {
   return (
-    <>
-      <ContactUs />
-      <Connecting />
-    </>
+    <div className="min-h-screen bg-white">
+      <HeroSection />
+      <ContactCardsSection />
+      <ContactFormSection />
+    </div>
   );
 }
 
-/* -----------------------------------------------------------------------------  
-   1) CONTACTUS COMPONENT  
------------------------------------------------------------------------------ */
-function ContactUs() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.3,
-      },
-    },
-  };
+function HeroSection() {
+  return (
+    <section className="py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-4xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+              Let&aposs <span className="text-[#58cea4]">Collaborate</span> and<br />
+              Create <span className="text-[#58cea4]">Your Next Big Thing</span>
+            </h1>
+            <p className="text-xl text-gray-700 mb-10">
+              Ready to transform your business? We&apos;re here to help you build a strong digital presence and drive real results.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <motion.a
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                href="https://wa.me/923038087433"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-[#58cea4] hover:bg-[#193a2e] text-white font-semibold px-8 py-4 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-3"
+              >
+                <FaWhatsapp className="text-xl" />
+                WhatsApp Chat
+              </motion.a>
+              <motion.a
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                href="mailto:info@digisense.tech"
+                className="bg-[#3b82f6] hover:bg-[#193a2e] text-white font-semibold px-8 py-4 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-3"
+              >
+                <FaEnvelope className="text-xl" />
+                Email Us
+              </motion.a>
+              <motion.a
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                href="tel:+923038087433"
+                className="bg-gray-900 hover:bg-[#193a2e] text-white font-semibold px-8 py-4 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-3"
+              >
+                <FaPhoneAlt className="text-xl" />
+                Call Us
+              </motion.a>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { type: "spring", stiffness: 100 },
-    },
-    hover: {
-      scale: 1.05,
-      transition: { type: "spring", stiffness: 400, damping: 10 },
-    },
-  };
-
-  const contactItems: ContactItem[] = [
+function ContactCardsSection() {
+  const contactCards = [
     {
-      icon: FaPhoneAlt,
-      title: "Call Us",
-      desc: "24/7 Available",
-      href: "tel:+923038087433",
+      icon: FaWhatsapp,
+      title: "WhatsApp Chat",
+      subtitle: "+92 303 808 7433",
+      buttonText: "CHAT US",
+      bgColor: "bg-[#58cea4]",
+      hoverBgColor: "hover:bg-[#193a2e]",
+      href: "https://wa.me/923038087433",
     },
     {
       icon: FaEnvelope,
       title: "Email Us",
-      desc: "Quick Response",
-      href: "mailto:info@digisense.com",
+      subtitle: "info@digisense.tech",
+      buttonText: "EMAIL US",
+      bgColor: "bg-[#3b82f6]",
+      hoverBgColor: "hover:bg-[#193a2e]",
+      href: "mailto:info@digisense.tech",
     },
     {
-      icon: FaMapMarkerAlt,
-      title: "Location",
-      desc: "Sahiwal, Pakistan",
-      href: "https://maps.google.com",
-    },
-    {
-      icon: FaClock,
-      title: "Business Hours",
-      desc: "Mon - Fri: 9AM - 6PM",
-      href: "#",
+      icon: FaPhoneAlt,
+      title: "Call Us",
+      subtitle: "+92 303 808 7433",
+      buttonText: "CALL US",
+      bgColor: "bg-gray-900",
+      hoverBgColor: "hover:bg-[#193a2e]",
+      href: "tel:+923038087433",
     },
   ];
 
   return (
-    <div className="relative w-full min-h-screen bg-gradient-to-br from-emerald-400 via-teal-500 to-blue-600">
-      {/* Animated Background Elements */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{
-          opacity: [0.1, 0.3, 0.1],
-          scale: [1, 1.1, 1],
-          rotate: [0, 5, 0],
-        }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute inset-0"
-      >
-        <div className="absolute top-20 right-20 w-72 h-72 bg-white/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 left-20 w-96 h-96 bg-emerald-200/10 rounded-full blur-3xl" />
-      </motion.div>
-
-      <div className="relative max-w-7xl mx-auto px-4 py-24">
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-center mb-16"
-        >
-          <motion.h2
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-sm font-bold text-emerald-200 tracking-[0.3em] uppercase mb-3"
-          >
-            Get in Touch
-          </motion.h2>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight"
-          >
-            Let&apos;s Start a Conversation
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.6 }}
-            className="text-lg text-emerald-50/90 max-w-2xl mx-auto"
-          >
-            Ready to transform your digital presence? We&apos;re here to help
-            you achieve your goals.
-          </motion.p>
-        </motion.div>
-
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12"
-        >
-          {contactItems.map((item, index) => (
-            <motion.a
-              href={item.href}
+    <section className="py-16 bg-gray-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {contactCards.map((card, index) => (
+            <motion.div
               key={index}
-              variants={itemVariants}
-              whileHover="hover"
-              whileTap={{ scale: 0.95 }}
-              className="group relative overflow-hidden rounded-2xl bg-white/10 backdrop-blur-lg p-6 border border-white/10 hover:bg-white/20 transition-all duration-300 cursor-pointer"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1 }}
+              className="bg-white rounded-2xl p-8 shadow-lg text-center border border-gray-100 hover:shadow-xl transition-all duration-300"
             >
-              <motion.div
-                className="absolute -right-4 -bottom-4 w-24 h-24 bg-white/5 rounded-full blur-2xl"
-                animate={{ scale: [1, 1.2, 1], opacity: [0.1, 0.2, 0.1] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              />
-              <item.icon className="text-3xl text-emerald-300 mb-4 group-hover:scale-110 group-hover:rotate-6 transition-all duration-300" />
-              <h3 className="text-xl font-semibold text-white mb-2 group-hover:text-emerald-200 transition-colors duration-300">
-                {item.title}
-              </h3>
-              <p className="text-emerald-100/80 group-hover:text-white/90 transition-colors duration-300">
-                {item.desc}
-              </p>
-            </motion.a>
+              <div className={`w-16 h-16 ${card.bgColor} rounded-full flex items-center justify-center mx-auto mb-6`}>
+                <card.icon className="text-white text-2xl" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">{card.title}</h3>
+              <p className="text-gray-600 mb-6">{card.subtitle}</p>
+              <a
+                href={card.href}
+                target={card.href.startsWith('http') ? '_blank' : undefined}
+                rel={card.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                className={`block w-full ${card.bgColor} ${card.hoverBgColor} text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300`}
+              >
+                {card.buttonText}
+              </a>
+            </motion.div>
           ))}
-        </motion.div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
 
-/* -----------------------------------------------------------------------------  
-   2) CONNECTING COMPONENT (FAQ & Inline ContactForm)  
------------------------------------------------------------------------------ */
-
-const faqs: FAQItem[] = [
-  {
-    question: "What services do you offer?",
-    answer:
-      "We offer a wide range of services including digital marketing, e-commerce development, SEO, and social media management.",
-  },
-  {
-    question: "How can I get started with Digi Sense?",
-    answer:
-      "You can get started by contacting us through our website or sending us an email. We will set up a consultation to discuss your needs.",
-  },
-  {
-    question: "Do you provide customized solutions?",
-    answer:
-      "Yes, we tailor our solutions to meet the specific needs of each client, ensuring the best results for your business.",
-  },
-  {
-    question: "What is your pricing structure?",
-    answer:
-      "Our pricing is flexible and depends on the services you need. We offer competitive rates and customized packages.",
-  },
-  {
-    question: "Can you help with SEO optimization?",
-    answer:
-      "Absolutely! Our team specializes in SEO optimization to improve your website's visibility and ranking on search engines.",
-  },
-  {
-    question: "How can I track the progress of my project?",
-    answer:
-      "We provide regular updates and reports to keep you informed about the progress of your project. You can also contact us anytime for more information.",
-  },
-];
-
-interface FAQItemProps {
-  question: string;
-  answer: string;
-  isOpen: boolean;
-  onClick: () => void;
-}
-
-function FAQItem({ question, answer, isOpen, onClick }: FAQItemProps) {
-  return (
-    <div className="border-b border-gray-200">
-      <button
-        className="w-full py-4 flex justify-between items-center text-left transition-all duration-300 hover:bg-gray-50 rounded-lg px-4"
-        onClick={onClick}
-      >
-        <span className="text-lg font-semibold text-gray-800">
-          {question}
-        </span>
-        <div
-          className={`transform transition-transform duration-300 ${
-            isOpen ? "rotate-180" : ""
-          }`}
-        >
-          <IoIosArrowDown
-            className={`w-6 h-6 ${
-              isOpen ? "text-emerald-600" : "text-gray-400"
-            }`}
-          />
-        </div>
-      </button>
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="px-4 pb-4"
-          >
-            <p className="text-gray-600">{answer}</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
-
-/**
- * Connecting component: includes FAQ and an inline ContactForm.
- */
-function Connecting() {
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
-
-  const handleToggle = (index: number) => {
-    setActiveIndex(activeIndex === index ? null : index);
-  };
-
-  return (
-    <div className="w-full bg-gradient-to-br from-white via-gray-50 to-gray-100">
-      {/* Contact Form Section */}
-      <div className="max-w-7xl mx-auto px-4 py-16">
-        <div className="text-center mb-12">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-4xl font-bold mb-2 bg-gradient-to-r from-emerald-600 to-blue-600 bg-clip-text text-transparent"
-          >
-            Connecting with Us
-          </motion.h2>
-          <p className="text-gray-600 text-lg">
-            Let&apos;s connect and discuss your project
-          </p>
-        </div>
-
-        <div className="flex flex-col md:flex-row items-center justify-between gap-12">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="md:w-1/2"
-          >
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/10 to-blue-500/10 rounded-2xl transform rotate-3"></div>
-            </div>
-          </motion.div>
-
-          {/* Inline Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="md:w-1/2 bg-white rounded-2xl p-8 shadow-xl"
-          >
-            <h3 className="text-2xl font-semibold mb-6 text-gray-800">
-              Send us a message
-            </h3>
-            <ContactForm />
-          </motion.div>
-        </div>
-      </div>
-
-      {/* FAQ Section */}
-      <div className="bg-white py-16">
-        <div className="max-w-4xl mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-emerald-600 to-blue-600 bg-clip-text text-transparent">
-              How can we help you right now?
-            </h2>
-            <p className="text-gray-600">
-              Find quick answers to frequently asked questions
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="grid gap-4"
-          >
-            {faqs.map((faq, index) => (
-              <FAQItem
-                key={index}
-                question={faq.question}
-                answer={faq.answer}
-                isOpen={activeIndex === index}
-                onClick={() => handleToggle(index)}
-              />
-            ))}
-          </motion.div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* -----------------------------------------------------------------------------  
-   CONTACT FORM COMPONENT (Inline) - Updated to POST to /api/contact and show a success banner  
------------------------------------------------------------------------------ */
 interface FormData {
-  name: string;
+  fullName: string;
   email: string;
+  phone: string;
+  projectType: string;
   message: string;
 }
 
-function ContactForm() {
+function ContactFormSection() {
   const [formData, setFormData] = useState<FormData>({
-    name: "",
+    fullName: "",
     email: "",
+    phone: "",
+    projectType: "",
     message: "",
   });
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setError(null);
+
+    // Basic validation
+    if (!formData.fullName.trim() || !formData.email.trim() || !formData.message.trim()) {
+      setError("Please fill in all required fields.");
+      setLoading(false);
+      return;
+    }
+
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      setError("Please enter a valid email address.");
+      setLoading(false);
+      return;
+    }
 
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          name: formData.fullName,
+          email: formData.email,
+          message: `Phone: ${formData.phone || 'Not provided'}\nProject Type: ${formData.projectType || 'Not specified'}\n\nMessage: ${formData.message}`,
+        }),
       });
 
       const data = await response.json();
       if (response.ok) {
-        setFormData({ name: "", email: "", message: "" });
+        setFormData({ 
+          fullName: "", 
+          email: "", 
+          phone: "",
+          projectType: "",
+          message: "" 
+        });
         setSuccess(true);
+        setTimeout(() => setSuccess(false), 10000);
       } else {
-        alert(`Error: ${data.message || "Failed to send email."}`);
+        setError(data.message || "Failed to send your message. Please try again.");
       }
     } catch (error) {
       console.error(error);
-      alert("An error occurred while sending the email.");
+      setError("An error occurred while sending your message. Please try again.");
     } finally {
       setLoading(false);
     }
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   return (
-    <div className="relative">
-      <AnimatePresence>
-        {success && (
+    <section id="contact-form" className="py-20 bg-white">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-16">
           <motion.div
-            key="success-banner"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.5 }}
-            className="absolute inset-x-0 -top-16 z-10 mx-auto w-full max-w-2xl"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
           >
-            <div className="bg-gradient-to-r from-emerald-500 to-blue-500 text-white rounded-md p-4 shadow-lg flex items-center justify-between">
-              <p className="font-semibold">
-                Thank you! Your message has been sent successfully.
-              </p>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Send Us a <span className="text-[#58cea4]">Message</span>
+            </h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Have a project in mind? Get in touch with us and let&aposs discuss how we can help you achieve your goals.
+            </p>
+          </motion.div>
+        </div>
+
+        <div className="bg-gray-50 rounded-2xl p-8 md:p-12 shadow-lg">
+          {success && (
+            <div className="mb-8 bg-green-100 border border-green-400 text-green-700 rounded-lg p-6 flex items-start">
+              <div className="flex-shrink-0">
+                <FaCheckCircle className="text-2xl text-green-500" />
+              </div>
+              <div className="ml-4">
+                <h3 className="font-bold text-lg">Message Sent Successfully!</h3>
+                <p className="mt-1">
+                  Thank you for reaching out to us. Our team will review your message and get back to you within 24 hours.
+                </p>
+                <p className="mt-2 text-sm">
+                  We&apos;ve sent a confirmation to <span className="font-semibold">{formData.email}</span>
+                </p>
+              </div>
               <button
                 onClick={() => setSuccess(false)}
-                className="ml-4 px-2 py-1 rounded-md bg-white/20 hover:bg-white/30 transition-colors"
+                className="ml-auto px-3 py-1 rounded hover:bg-green-200 transition-colors text-sm font-medium"
               >
-                Close
+                ×
               </button>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
 
-      <form onSubmit={handleSubmit} className="space-y-6">
-        <div>
-          <label
-            htmlFor="name"
-            className="block text-gray-700 font-medium mb-2"
-          >
-            Your Name
-          </label>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            required
-            className="w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-400"
-            value={formData.name}
-            onChange={handleChange}
-            disabled={loading}
-          />
+          {error && (
+            <div className="mb-8 bg-orange-100 border border-orange-400 text-orange-700 rounded-lg p-4 flex items-start">
+              <div className="flex-shrink-0">
+                <svg className="h-6 w-6 text-orange-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div className="ml-4">
+                <h3 className="font-bold text-lg">Error Sending Message</h3>
+                <p className="mt-1">{error}</p>
+              </div>
+              <button
+                onClick={() => setError(null)}
+                className="ml-auto px-3 py-1 rounded hover:bg-orange-200 transition-colors text-sm font-medium"
+              >
+                ×
+              </button>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label htmlFor="fullName" className="block text-gray-700 font-medium mb-2">
+                  Full Name <span className="text-[#58cea4]">*</span>
+                </label>
+                <input
+                  id="fullName"
+                  name="fullName"
+                  type="text"
+                  required
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#58cea4] focus:border-[#58cea4] transition-all duration-300"
+                  placeholder="Enter your full name"
+                  value={formData.fullName}
+                  onChange={handleChange}
+                  disabled={loading}
+                />
+              </div>
+
+              <div>
+                <label htmlFor="email" className="block text-gray-700 font-medium mb-2">
+                  Email Address <span className="text-[#58cea4]">*</span>
+                </label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#58cea4] focus:border-[#58cea4] transition-all duration-300"
+                  placeholder="example@gmail.com"
+                  value={formData.email}
+                  onChange={handleChange}
+                  disabled={loading}
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label htmlFor="phone" className="block text-gray-700 font-medium mb-2">
+                  Phone Number
+                </label>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#58cea4] focus:border-[#58cea4] transition-all duration-300"
+                  placeholder="+1 (555) 123-4567"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  disabled={loading}
+                />
+              </div>
+
+              <div>
+                <label htmlFor="projectType" className="block text-gray-700 font-medium mb-2">
+                  Project Type
+                </label>
+                <select
+                  id="projectType"
+                  name="projectType"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#58cea4] focus:border-[#58cea4] transition-all duration-300 bg-white"
+                  value={formData.projectType}
+                  onChange={handleChange}
+                  disabled={loading}
+                >
+                  <option value="">Select a project type</option>
+                  {[
+                    "Website",
+                    "E-commerce",
+                    "Mobile App",
+                    "Digital Marketing",
+                    "SEO Optimization",
+                    "Brand Design",
+                    "Other"
+                  ].map((type) => (
+                    <option key={type} value={type}>
+                      {type}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="message" className="block text-gray-700 font-medium mb-2">
+                Your Message <span className="text-[#58cea4]">*</span>
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                rows={5}
+                required
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#58cea4] focus:border-[#58cea4] transition-all duration-300 resize-none"
+                placeholder="Tell us about your project, requirements, and timeline..."
+                value={formData.message}
+                onChange={handleChange}
+                disabled={loading}
+              />
+            </div>
+
+            <div className="text-sm text-gray-500 mb-4">
+              <p>All fields marked with <span className="text-[#58cea4]">*</span> are required.</p>
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-[#58cea4] hover:bg-[#193a2e] text-white font-bold py-4 px-8 rounded-lg transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-3"
+            >
+              {loading ? (
+                <>
+                  <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                  Sending...
+                </>
+              ) : (
+                <>
+                  Send Message
+                  <FaPaperPlane className="text-sm" />
+                </>
+              )}
+            </button>
+          </form>
         </div>
-
-        <div>
-          <label
-            htmlFor="email"
-            className="block text-gray-700 font-medium mb-2"
-          >
-            Email
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            className="w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-400"
-            value={formData.email}
-            onChange={handleChange}
-            disabled={loading}
-          />
-        </div>
-
-        <div>
-          <label
-            htmlFor="message"
-            className="block text-gray-700 font-medium mb-2"
-          >
-            Message
-          </label>
-          <textarea
-            id="message"
-            name="message"
-            rows={4}
-            required
-            className="w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-400"
-            value={formData.message}
-            onChange={handleChange}
-            disabled={loading}
-          />
-        </div>
-
-        <button
-          type="submit"
-          disabled={loading}
-          className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-gradient-to-r from-emerald-500 to-blue-500 text-white font-semibold hover:shadow-lg hover:-translate-y-[2px] transition-transform disabled:opacity-60 disabled:cursor-not-allowed"
-        >
-          {loading ? "Sending..." : "Submit"}
-        </button>
-      </form>
-    </div>
+      </div>
+    </section>
   );
-}
+} 
