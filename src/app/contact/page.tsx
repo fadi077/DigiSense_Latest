@@ -52,11 +52,7 @@ function HeroSection() {
               <motion.a
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-<<<<<<< HEAD
                 href="mailto:contact@digisense.tech"
-=======
-                href="mailto:info@digisense.tech"
->>>>>>> 120c16aeffc3948763ea4cfcb921c8d3de93ff23
                 className="bg-[#3b82f6] hover:bg-[#193a2e] text-white font-semibold px-8 py-4 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-3"
               >
                 <FaEnvelope className="text-xl" />
@@ -93,19 +89,11 @@ function ContactCardsSection() {
     {
       icon: FaEnvelope,
       title: "Email Us",
-<<<<<<< HEAD
       subtitle: "contact@digisense.tech",
       buttonText: "EMAIL US",
       bgColor: "bg-[#3b82f6]",
       hoverBgColor: "hover:bg-[#193a2e]",
       href: "mailto:contact@digisense.tech",
-=======
-      subtitle: "info@digisense.tech",
-      buttonText: "EMAIL US",
-      bgColor: "bg-[#3b82f6]",
-      hoverBgColor: "hover:bg-[#193a2e]",
-      href: "mailto:info@digisense.tech",
->>>>>>> 120c16aeffc3948763ea4cfcb921c8d3de93ff23
     },
     {
       icon: FaPhoneAlt,
@@ -246,7 +234,7 @@ function ContactFormSection() {
               Send Us a <span className="text-[#58cea4]">Message</span>
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              Have a project in mind? Get in touch with us and let&aposs discuss how we can help you achieve your goals.
+              Have a project in mind? Get in touch with us and let&apos;s discuss how we can help you achieve your goals.
             </p>
           </motion.div>
         </div>
