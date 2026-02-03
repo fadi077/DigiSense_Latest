@@ -78,14 +78,22 @@ export default function Footer() {
             <h3 className="text-2xl font-bold text-white mb-6">Contact Information</h3>
             <div className="space-y-4">
               <motion.a
+<<<<<<< HEAD
                 href="mailto:contact@digisense.tech"
+=======
+                href="mailto:info@digisense.tech"
+>>>>>>> 120c16aeffc3948763ea4cfcb921c8d3de93ff23
                 className="flex items-center space-x-3 text-gray-300 hover:text-[#58cea4] transition-colors group"
                 whileHover={{ x: 5 }}
               >
                 <div className="w-10 h-10 bg-[#58cea4]/20 rounded-lg flex items-center justify-center group-hover:bg-[#58cea4]/30 transition-colors">
                   <FaEnvelope className="text-[#58cea4]" />
                 </div>
+<<<<<<< HEAD
                 <span>contact@digisense.tech</span>
+=======
+                <span>info@digisense.tech</span>
+>>>>>>> 120c16aeffc3948763ea4cfcb921c8d3de93ff23
               </motion.a>
               <motion.div
                 className="flex items-center space-x-3 text-gray-300 group"
@@ -113,9 +121,24 @@ export default function Footer() {
                 </div>
                 <span>Pak: +923038087433</span>
               </motion.a>
+<<<<<<< HEAD
                
               <motion.a
                 href="https://wa.me/923038087433"
+=======
+              <motion.a
+                href="tel:+447414454657"
+                className="flex items-center space-x-3 text-gray-300 hover:text-[#3b82f6] transition-colors group"
+                whileHover={{ x: 5 }}
+              >
+                <div className="w-10 h-10 bg-[#3b82f6]/20 rounded-lg flex items-center justify-center group-hover:bg-[#3b82f6]/30 transition-colors">
+                  <FaPhone className="text-[#3b82f6]" />
+                </div>
+                <span>Uk: +447414454657</span>
+              </motion.a>
+              <motion.a
+                href="https://wa.me/447414454657"
+>>>>>>> 120c16aeffc3948763ea4cfcb921c8d3de93ff23
                 className="flex items-center space-x-3 px-4 py-3 bg-gradient-to-r from-[#58cea4] to-[#3b82f6] text-white rounded-lg hover:from-[#58cea4]/80 hover:to-[#3b82f6]/80 transition-all shadow-lg group"
                 whileHover={{ scale: 1.02, y: -2 }}
               >
