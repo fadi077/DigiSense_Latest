@@ -100,7 +100,7 @@ export default function Navbar() {
             ))}
             <motion.div className="ml-4">
               <motion.a
-                href="https://wa.me/447414454657"
+                href="https://wa.me/923038087433"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center space-x-2 px-4 py-2 rounded-lg bg-gradient-to-r from-[#58cea4] to-[#3b82f6] text-white font-semibold hover:from-[#193a2e] hover:to-[#58cea4] transition-all duration-300 shadow-lg hover:shadow-xl"
