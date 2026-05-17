@@ -1,10 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  eslint: {
-    // Prevent builds from failing due to ESLint issues
-    ignoreDuringBuilds: true,
-  },
-
   // Performance optimizations
   compress: true,
   poweredByHeader: false,
@@ -13,15 +8,10 @@ const nextConfig = {
   experimental: {
     // Removed optimizeCss due to critters module issues
     optimizePackageImports: ['framer-motion', 'react-icons'],
-    turbo: {
-      rules: {
-        '*.svg': {
-          loaders: ['@svgr/webpack'],
-          as: '*.js',
-        },
-      },
-    },
   },
+
+  // Turbopack configuration (Next.js 16 uses Turbopack by default)
+  turbopack: {},
 
   // Compiler optimizations
   compiler: {
@@ -82,15 +72,6 @@ const nextConfig = {
           {
             key: 'Cache-Control',
             value: 'public, max-age=300, stale-while-revalidate=86400'
-          }
-        ]
-      },
-      {
-        source: '/_next/static/(.*)',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable'
           }
         ]
       },

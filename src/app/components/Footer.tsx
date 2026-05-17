@@ -3,6 +3,7 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
 import {
   FaWhatsapp,
   FaEnvelope,
@@ -15,7 +16,11 @@ import {
 } from '@/lib/contact';
 
 export default function Footer() {
-   
+  const [currentYear, setCurrentYear] = useState<number>(2024);
+
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
 
   const footerVariants = {
     hidden: { opacity: 0, y: 50 },
@@ -153,7 +158,7 @@ export default function Footer() {
           variants={itemVariants}
           className="text-center text-gray-400 border-t border-white/10 pt-8"
         >
-          <p>© {new Date().getFullYear()} Digi Sense. All rights reserved.</p>
+          <p>© {currentYear} Digi Sense. All rights reserved.</p>
           <p className="text-sm mt-2 text-gray-500">
             Crafted with ❤️ for digital excellence
           </p>

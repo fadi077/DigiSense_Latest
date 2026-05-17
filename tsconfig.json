@@ -1,8 +1,7 @@
 {
   "compilerOptions": {
-    "jsx": "preserve"
-    /* ... */ ,
-    "target": "ES2017",
+    "jsx": "react-jsx",
+    "target": "ES2020",
     "lib": [
       "dom",
       "dom.iterable",
@@ -15,7 +14,7 @@
     "incremental": true,
     "module": "esnext",
     "esModuleInterop": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "plugins": [
@@ -24,7 +23,9 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": [
+        "./src/*"
+      ]
     },
     "strictNullChecks": true,
     "types": [
@@ -34,10 +35,11 @@
   "include": [
     "next-env.d.ts",
     "src",
-    ".next/types/**/*.ts"
-  ], // or "app" or something else for your source
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
   "exclude": [
     "node_modules",
     ".next"
-  ] // exclude the build folder
+  ]
 }

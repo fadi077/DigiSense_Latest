@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -29,17 +29,21 @@ export default function Page() {
    1) GREATTHINGS COMPONENT
    ------------------------------------------------------------------------- */
 function Greatthings() {
-  // Generate random coordinates on the client to avoid SSR issues:
-  const [particles] = useState(
-    typeof window !== "undefined"
-      ? [...Array(20)].map(() => ({
-          x: Math.random() * window.innerWidth,
-          y: Math.random() * window.innerHeight,
-          scale: Math.random() * 1.5 + 0.5,
-          opacity: Math.random() * 0.5 + 0.25,
-        }))
-      : []
-  );
+  // Initialize particles only on client after hydration to avoid SSR mismatch:
+  const [particles, setParticles] = useState<
+    Array<{ x: number; y: number; scale: number; opacity: number }>
+  >([]);
+
+  useEffect(() => {
+    setParticles(
+      [...Array(20)].map(() => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        scale: Math.random() * 1.5 + 0.5,
+        opacity: Math.random() * 0.5 + 0.25,
+      }))
+    );
+  }, []);
 
   return (
     <div className="relative min-h-screen py-16 overflow-hidden">

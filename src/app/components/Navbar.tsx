@@ -63,15 +63,19 @@ export default function Navbar() {
             whileHover={{ scale: 1.05 }}
             transition={{ type: "spring", stiffness: 400, damping: 10 }}
           >
-            <Image
-              className={`w-auto ml-3 transition-all duration-300 ${
+            <div
+              className={`ml-3 transition-all duration-300 ${
                 scrolled ? 'h-12 sm:h-14 md:h-16' : 'h-[65px] sm:h-16 md:h-[85px]'
               }`}
-              src="/A-logo.png"
-              alt="Digi Sense Logo"
-              width={85}
-              height={85}
-            />
+            >
+              <Image
+                src="/A-logo.png"
+                alt="Digi Sense Logo"
+                width={85}
+                height={85}
+                style={{ width: 'auto', height: '100%' }}
+              />
+            </div>
           </motion.div>
 
           {/* Desktop Menu */}
