@@ -9,6 +9,11 @@ import {
   FaCheckCircle, 
   FaPaperPlane
 } from "react-icons/fa";
+import {
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_TEL_URL,
+  CONTACT_WHATSAPP_URL,
+} from "@/lib/contact";
  
 export default function Page() {
   return (
@@ -41,7 +46,7 @@ function HeroSection() {
               <motion.a
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                href="https://wa.me/923038087433"
+                href={CONTACT_WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-[#58cea4] hover:bg-[#193a2e] text-white font-semibold px-8 py-4 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-3"
@@ -61,7 +66,7 @@ function HeroSection() {
               <motion.a
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                href="tel:+923038087433"
+                href={CONTACT_TEL_URL}
                 className="bg-gray-900 hover:bg-[#193a2e] text-white font-semibold px-8 py-4 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-3"
               >
                 <FaPhoneAlt className="text-xl" />
@@ -80,11 +85,11 @@ function ContactCardsSection() {
     {
       icon: FaWhatsapp,
       title: "WhatsApp Chat",
-      subtitle: "+92 303 808 7433",
+      subtitle: CONTACT_PHONE_DISPLAY,
       buttonText: "CHAT US",
       bgColor: "bg-[#58cea4]",
       hoverBgColor: "hover:bg-[#193a2e]",
-      href: "https://wa.me/923038087433",
+      href: CONTACT_WHATSAPP_URL,
     },
     {
       icon: FaEnvelope,
@@ -98,11 +103,11 @@ function ContactCardsSection() {
     {
       icon: FaPhoneAlt,
       title: "Call Us",
-      subtitle: "+92 303 808 7433",
+      subtitle: CONTACT_PHONE_DISPLAY,
       buttonText: "CALL US",
       bgColor: "bg-gray-900",
       hoverBgColor: "hover:bg-[#193a2e]",
-      href: "tel:+923038087433",
+      href: CONTACT_TEL_URL,
     },
   ];
 
@@ -158,6 +163,7 @@ function ContactFormSection() {
   });
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [submittedEmail, setSubmittedEmail] = useState("");
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -193,17 +199,23 @@ function ContactFormSection() {
 
       const data = await response.json();
       if (response.ok) {
-        setFormData({ 
-          fullName: "", 
-          email: "", 
+        setSubmittedEmail(formData.email);
+        setFormData({
+          fullName: "",
+          email: "",
           phone: "",
           projectType: "",
-          message: "" 
+          message: "",
         });
         setSuccess(true);
         setTimeout(() => setSuccess(false), 10000);
       } else {
-        setError(data.message || "Failed to send your message. Please try again.");
+        const detail =
+          typeof data.detail === "string" ? ` (${data.detail})` : "";
+        setError(
+          (data.message || "Failed to send your message. Please try again.") +
+            detail
+        );
       }
     } catch (error) {
       console.error(error);
@@ -251,7 +263,7 @@ function ContactFormSection() {
                   Thank you for reaching out to us. Our team will review your message and get back to you within 24 hours.
                 </p>
                 <p className="mt-2 text-sm">
-                  We&apos;ve sent a confirmation to <span className="font-semibold">{formData.email}</span>
+                  We&apos;ve sent a confirmation to <span className="font-semibold">{submittedEmail}</span>
                 </p>
               </div>
               <button
@@ -330,7 +342,7 @@ function ContactFormSection() {
                   name="phone"
                   type="tel"
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#58cea4] focus:border-[#58cea4] transition-all duration-300"
-                  placeholder="+1 (555) 123-4567"
+                  placeholder="+92 303 808 7433"
                   value={formData.phone}
                   onChange={handleChange}
                   disabled={loading}

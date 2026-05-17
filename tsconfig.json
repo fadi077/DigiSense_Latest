@@ -23,6 +23,9 @@
         "name": "next"
       }
     ],
+    "paths": {
+      "@/*": ["./src/*"]
+    },
     "strictNullChecks": true,
     "types": [
       "node"

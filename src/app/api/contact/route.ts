@@ -1,116 +1,114 @@
 import { NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import { CONTACT_PHONE_DISPLAY } from "@/lib/contact";
+import {
+  createMailTransporter,
+  escapeHtml,
+  getEmailConfig,
+  getMissingEmailEnvVars,
+} from "@/lib/email";
+
+export const runtime = "nodejs";
 
 export async function POST(request: Request) {
   try {
-    const { name, email, message } = await request.json();
+    const missing = getMissingEmailEnvVars();
+    if (missing.length > 0) {
+      console.error(
+        "Contact form: missing environment variables:",
+        missing.join(", ")
+      );
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            process.env.NODE_ENV === "development"
+              ? `Email is not configured. Add ${missing.join(", ")} to .env.local (see .env.example).`
+              : "Email service is temporarily unavailable. Please use WhatsApp or email us directly.",
+        },
+        { status: 503 }
+      );
+    }
 
-    // Create a Nodemailer transporter using Hostinger SMTP settings.
-    const transporter = nodemailer.createTransport({
-      host: process.env.EMAIL_HOST || "smtp.hostinger.com",
-      port: Number(process.env.EMAIL_PORT) || 465,
-      secure: true, // true for port 465
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
-      },
-    });
+    const body = await request.json();
+    const name = typeof body.name === "string" ? body.name.trim() : "";
+    const email = typeof body.email === "string" ? body.email.trim() : "";
+    const message = typeof body.message === "string" ? body.message.trim() : "";
 
-    // 1. Notification to Business/Admin
+    if (!name || !email || !message) {
+      return NextResponse.json(
+        { success: false, message: "Name, email, and message are required." },
+        { status: 400 }
+      );
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return NextResponse.json(
+        { success: false, message: "Please enter a valid email address." },
+        { status: 400 }
+      );
+    }
+
+    const safeName = escapeHtml(name);
+    const safeEmail = escapeHtml(email);
+    const safeMessage = escapeHtml(message);
+
+    const { user, to } = getEmailConfig();
+    const transporter = createMailTransporter();
+
+    await transporter.verify();
+
     const adminMailOptions = {
-      from: `"DigiSense Lead" <${process.env.EMAIL_USER}>`,
-      to: process.env.EMAIL_TO || process.env.EMAIL_USER,
+      from: `"DigiSense Lead" <${user}>`,
+      to,
       replyTo: email,
-      subject: `🚀 New Lead: ${name}`,
+      subject: `New Lead: ${name}`,
       text: `New Lead: ${name}\nEmail: ${email}\nMessage: ${message}`,
       html: `
         <div style="background-color: #f0f4f8; padding: 40px 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-          <div style="max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.05);">
+          <div style="max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 16px; overflow: hidden;">
             <div style="background: linear-gradient(135deg, #193a2e 0%, #2d5a4a 100%); padding: 40px 20px; text-align: center;">
-              <h1 style="color: #ffffff; margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.5px;">New Project Inquiry</h1>
-              <p style="color: #58cea4; margin: 10px 0 0 0; font-size: 16px; font-weight: 500;">A potential client is reaching out</p>
+              <h1 style="color: #ffffff; margin: 0; font-size: 28px;">New Project Inquiry</h1>
+              <p style="color: #58cea4; margin: 10px 0 0;">A potential client is reaching out</p>
             </div>
             <div style="padding: 40px;">
-              <div style="margin-bottom: 30px;">
-                <h2 style="font-size: 14px; text-transform: uppercase; color: #94a3b8; letter-spacing: 1px; margin-bottom: 15px;">Contact Information</h2>
-                <div style="background: #f8fafc; border-radius: 12px; padding: 20px;">
-                  <table style="width: 100%; border-collapse: collapse;">
-                    <tr>
-                      <td style="padding: 8px 0; color: #64748b; font-size: 14px; width: 100px;">Name</td>
-                      <td style="padding: 8px 0; color: #1e293b; font-size: 15px; font-weight: 600;">${name}</td>
-                    </tr>
-                    <tr>
-                      <td style="padding: 8px 0; color: #64748b; font-size: 14px;">Email</td>
-                      <td style="padding: 8px 0;"><a href="mailto:${email}" style="color: #58cea4; text-decoration: none; font-weight: 600;">${email}</a></td>
-                    </tr>
-                  </table>
-                </div>
+              <div style="background: #f8fafc; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+                <p style="margin: 0 0 8px;"><strong>Name:</strong> ${safeName}</p>
+                <p style="margin: 0;"><strong>Email:</strong> <a href="mailto:${safeEmail}">${safeEmail}</a></p>
               </div>
-              <div>
-                <h2 style="font-size: 14px; text-transform: uppercase; color: #94a3b8; letter-spacing: 1px; margin-bottom: 15px;">Message Details</h2>
-                <div style="background: #ffffff; border-left: 4px solid #58cea4; padding: 20px; border-radius: 0 12px 12px 0; background: #fdfdfd;">
-                  <p style="margin: 0; line-height: 1.8; color: #334155; font-size: 15px; white-space: pre-wrap;">${message}</p>
-                </div>
-              </div>
-              <div style="margin-top: 40px; text-align: center;">
-                <a href="mailto:${email}" style="background: #193a2e; color: #fff; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-block;">Reply to Message</a>
-              </div>
-            </div>
-            <div style="background: #f8fafc; padding: 20px; text-align: center; border-top: 1px solid #f1f5f9;">
-              <p style="margin: 0; color: #94a3b8; font-size: 12px;">Automated notification from DigiSense Dashboard</p>
+              <p style="white-space: pre-wrap; line-height: 1.7; color: #334155;">${safeMessage}</p>
             </div>
           </div>
         </div>
       `,
     };
 
-    // 2. Auto-reply to User
     const userMailOptions = {
-      from: `"DigiSense" <${process.env.EMAIL_USER}>`,
+      from: `"DigiSense" <${user}>`,
       to: email,
       subject: `We've received your message, ${name}!`,
-      text: `Hello ${name},\n\nThank you for reaching out to DigiSense. We have received your inquiry and our team will get back to you within 24 hours.\n\nSummary:\nMessage: ${message}\n\nBest Regards,\nDigiSense Team`,
+      text: `Hello ${name},\n\nThank you for reaching out to DigiSense. We have received your inquiry and our team will get back to you within 24 hours.\n\n${message}\n\nBest regards,\nDigiSense Team`,
       html: `
-        <div style="background-color: #f8fafc; padding: 40px 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-          <div style="max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.08);">
-            <div style="background: linear-gradient(135deg, #193a2e 0%, #112921 100%); padding: 60px 20px; text-align: center;">
-              <div style="background: rgba(88, 206, 164, 0.1); width: 80px; height: 80px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 24px;">
-                <span style="font-size: 40px;">✨</span>
-              </div>
-              <h1 style="color: #ffffff; margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -1px;">Thank You!</h1>
-              <p style="color: #58cea4; margin: 15px 0 0 0; font-size: 18px; opacity: 0.9;">We've received your message</p>
+        <div style="font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; padding: 40px 0; background: #f8fafc;">
+          <div style="max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 16px; overflow: hidden;">
+            <div style="background: #193a2e; padding: 36px 20px; text-align: center;">
+              <h1 style="color: #ffffff; margin: 0; font-size: 26px;">Thank you, ${safeName}!</h1>
+              <p style="color: #58cea4; margin: 12px 0 0;">We've received your message</p>
             </div>
-            <div style="padding: 40px; text-align: center;">
-              <p style="font-size: 17px; line-height: 1.6; color: #334155; margin-bottom: 30px;">
-                Hello <strong>${name}</strong>,<br><br>
-                Thank you for reaching out to DigiSense. It's great to connect with you! Our team is already reviewing your inquiry and we'll get back to you within <strong>24 hours</strong>.
+            <div style="padding: 32px; color: #334155; line-height: 1.7;">
+              <p>Our team will get back to you within <strong>24 hours</strong>.</p>
+              <div style="background: #f1f5f9; border-radius: 12px; padding: 20px; margin: 24px 0;">
+                <p style="margin: 0; white-space: pre-wrap;">${safeMessage}</p>
+              </div>
+              <p style="font-size: 14px; color: #64748b;">
+                contact@digisense.tech | ${CONTACT_PHONE_DISPLAY}
               </p>
-              
-              <div style="background: #f1f5f9; border-radius: 16px; padding: 24px; text-align: left; margin-bottom: 35px;">
-                <h3 style="margin-top: 0; font-size: 13px; text-transform: uppercase; color: #64748b; letter-spacing: 1px; margin-bottom: 16px;">Summary of your message</h3>
-                <div style="color: #475569; font-size: 15px; font-style: italic; line-height: 1.6;">
-                  "${message}"
-                </div>
-              </div>
-
-              <div style="border-top: 1px solid #f1f5f9; padding-top: 30px;">
-                <p style="font-size: 14px; color: #64748b; margin-bottom: 20px;">While you wait, feel free to explore our portfolio</p>
-                <a href="https://digisense.tech" style="color: #193a2e; font-weight: 700; text-decoration: none; border: 2px solid #193a2e; padding: 12px 24px; border-radius: 8px; display: inline-block;">Visit Our Website</a>
-              </div>
-            </div>
-            <div style="background: #193a2e; padding: 30px; text-align: center; color: #ffffff;">
-              <div style="font-size: 14px; font-weight: 600; margin-bottom: 10px;">The DigiSense Team</div>
-              <div style="font-size: 12px; opacity: 0.7;">
-                contact@digisense.tech | +92 303 808 7433<br>
-                &copy; ${new Date().getFullYear()} DigiSense. All rights reserved.
-              </div>
             </div>
           </div>
         </div>
       `,
     };
 
-    // Send the emails
     await Promise.all([
       transporter.sendMail(adminMailOptions),
       transporter.sendMail(userMailOptions),
@@ -121,9 +119,36 @@ export async function POST(request: Request) {
       { status: 200 }
     );
   } catch (error) {
-    console.error("Error sending email:", error);
+    const err = error as Error & { code?: string; responseCode?: number };
+    console.error("Contact form error:", err);
+
+    if (err.message === "EMAIL_NOT_CONFIGURED") {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "Email is not configured on the server. Please contact us via WhatsApp or email.",
+        },
+        { status: 503 }
+      );
+    }
+
+    const isAuthError =
+      err.code === "EAUTH" ||
+      err.responseCode === 535 ||
+      err.message?.toLowerCase().includes("auth");
+
+    const devDetail =
+      process.env.NODE_ENV === "development" ? err.message : undefined;
+
     return NextResponse.json(
-      { success: false, message: "Error sending email." },
+      {
+        success: false,
+        message: isAuthError
+          ? "Email login failed. Check EMAIL_USER and EMAIL_PASS in .env.local (use your Hostinger mailbox password)."
+          : "Could not send email. Please try WhatsApp or email us directly.",
+        ...(devDetail && { detail: devDetail }),
+      },
       { status: 500 }
     );
   }

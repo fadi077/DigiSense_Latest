@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { FaArrowRight, FaExternalLinkAlt, FaEye, FaStar } from "react-icons/fa";
 import Link from "next/link";
+import { PORTFOLIO_PROJECTS } from "@/lib/portfolioProjects";
 
 function HeroSection() {
   return (
@@ -21,7 +22,7 @@ function HeroSection() {
               Showcasing <span className="text-[#58cea4]">Digital Excellence</span>
             </h1>
             <p className="text-xl text-gray-700 mb-10">
-              Explore our diverse portfolio of successful projects across various industries and technologies. Each project represents our commitment to delivering exceptional digital solutions.
+              Live websites and stores we have built for clients in Ireland, the United States, and Pakistan — each project links to a real, deployed site.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
@@ -56,274 +57,15 @@ export default function Work() {
   const filterOptions = [
     { value: "all", label: "All Projects" },
     { value: "website", label: "Business Websites" },
-    { value: "mobile", label: "Mobile Apps" },
     { value: "ecommerce", label: "E-commerce" },
   ];
 
-  const portfolioItems = [
-    {
-      title: "SheStores Pakistan",
-      description:
-        "E-commerce platform empowering women entrepreneurs in Pakistan with a comprehensive marketplace for female-led businesses.",
-      image:
-        "https://img.freepik.com/free-vector/female-entrepreneurs-concept-illustration_114360-8421.jpg",
-      category: "ecommerce",
-      tags: ["E-commerce", "Women Empowerment", "Marketplace"],
-      link: "https://shestores.pk/",
-    },
-    {
-      title: "Vets4Vets USA",
-      description:
-        "E-commerce platform serving military veterans with specialized products, gear, and merchandise designed by and for the veteran community.",
-      image:
-        "https://img.freepik.com/free-vector/veterans-day-concept-illustration_114360-5234.jpg",
-      category: "ecommerce",
-      tags: ["E-commerce", "Veterans", "Military Gear"],
-      link: "https://vets4vetsusa.com/",
-    },
-    {
-      title: "Proxima Paie",
-      description:
-        "French payroll management solution providing comprehensive HR and payroll services for businesses across France.",
-      image:
-        "https://img.freepik.com/free-vector/payroll-concept-illustration_114360-4892.jpg",
-      category: "website",
-      tags: ["Payroll", "HR Management", "Business Solutions"],
-      link: "https://www.proximapaie.fr/",
-    },
-    {
-      title: "Honey of Youth",
-      description:
-        "Artisanal chocolate brand offering premium honey-infused chocolate bars with natural ingredients for a sweet and healthy indulgence.",
-      image:
-        "https://img.freepik.com/free-vector/chocolate-concept-illustration_114360-4567.jpg",
-      category: "ecommerce",
-      tags: ["Chocolate", "Artisanal Food", "Natural Ingredients"],
-      link: "https://www.honeyofyouth.com/",
-    },
-    {
-      title: "Tech Outlet Spot",
-      description:
-        "Technology retail platform offering the latest gadgets, electronics, and tech accessories at competitive prices.",
-      image:
-        "https://img.freepik.com/free-vector/electronics-store-concept-illustration_114360-3456.jpg",
-      category: "ecommerce",
-      tags: ["Technology", "Electronics", "Gadgets"],
-      link: "https://techoutletspot.com/",
-    },
-    {
-      title: "Conscious Clothing Co.",
-      description:
-        "Sustainable and ethical fashion brand offering eco-friendly clothing made from organic materials.",
-      image:
-        "https://img.freepik.com/free-vector/fashion-shopping-online-horizontal-banner_1284-11694.jpg",
-      category: "ecommerce",
-      tags: ["E-commerce", "Sustainable Fashion", "Ethical"],
-      link: "https://wearethought.com",
-    },
-    {
-      title: "Artisanal Home Decor",
-      description:
-        "Curated collection of handcrafted home decor items from independent artisans worldwide.",
-      image:
-        "https://img.freepik.com/free-vector/interior-design-concept-illustration_114360-1445.jpg",
-      category: "ecommerce",
-      tags: ["E-commerce", "Home Decor", "Artisanal"],
-      link: "https://www.uncommongoods.com",
-    },
-    {
-      title: "The Tea Shelf",
-      description:
-        "Specialty tea retailer offering premium loose-leaf teas and brewing accessories.",
-      image:
-        "https://img.freepik.com/free-vector/organic-flat-tea-collection_23-2148937812.jpg",
-      category: "ecommerce",
-      tags: ["E-commerce", "Tea", "Beverages"],
-      link: "https://www.theteashelf.com",
-    },
-    {
-      title: "Bookworm's Haven",
-      description:
-        "Independent bookstore specializing in rare and second-hand books with worldwide shipping.",
-      image:
-        "https://img.freepik.com/free-vector/hand-drawn-flat-bookstore-sale-illustration_23-2149341978.jpg",
-      category: "ecommerce",
-      tags: ["E-commerce", "Books", "Literature"],
-      link: "https://www.betterworldbooks.com",
-    },
-    {
-      title: "Green Thumb Gardens",
-      description:
-        "Online plant nursery offering rare houseplants and gardening supplies for plant enthusiasts.",
-      image:
-        "https://img.freepik.com/free-vector/plant-shop-concept-illustration_114360-7272.jpg",
-      category: "ecommerce",
-      tags: ["E-commerce", "Plants", "Gardening"],
-      link: "https://www.logees.com",
-    },
-    {
-      title: "Home Main | E-Shopping & Delivery",
-      description:
-        "An innovative platform for seamless online shopping and delivery, offering users an intuitive and efficient shopping experience.",
-      image:
-        "https://img.freepik.com/free-vector/grocery-delivery-concept_23-2148563025.jpg",
-      category: "mobile",
-      tags: ["E-commerce", "Mobile App", "Delivery"],
-      link: "https://play.google.com/store/apps/details?id=com.homemain.life",
-    },
-    {
-      title: "Weather Wise App",
-      description:
-        "Comprehensive weather tracking application with advanced forecasting and severe weather alerts.",
-      image:
-        "https://img.freepik.com/free-vector/weather-concept-illustration_114360-1234.jpg",
-      category: "mobile",
-      tags: ["Weather", "Mobile App", "Forecasting"],
-      link: "https://www.weatherwise.app",
-    },
-    {
-      title: "Local Guide Explorer",
-      description:
-        "Platform connecting travelers with local guides for authentic travel experiences.",
-      image:
-        "https://img.freepik.com/free-vector/travel-booking-app-screens_23-2148629060.jpg",
-      category: "web",
-      tags: ["Travel", "Web App", "Local Guides"],
-      link: "https://www.localguideexplorer.com",
-    },
-    {
-      title: "Artisan Coffee Roasters",
-      description:
-        "Specialty coffee roaster offering single-origin beans and brewing equipment for coffee enthusiasts.",
-      image:
-        "https://img.freepik.com/free-vector/coffee-shop-concept-illustration_114360-7493.jpg",
-      category: "ecommerce",
-      tags: ["E-commerce", "Coffee", "Specialty Food"],
-      link: "https://www.sweetmarias.com",
-    },
-    {
-      title: "Vintage Vinyl Records",
-      description:
-        "Curated collection of rare and vintage vinyl records for music collectors and enthusiasts.",
-      image:
-        "https://img.freepik.com/free-vector/music-store-concept-illustration_114360-7537.jpg",
-      category: "ecommerce",
-      tags: ["E-commerce", "Music", "Vinyl Records"],
-      link: "https://www.acousticsounds.com",
-    },
-    {
-      title: "Recipe Manager App",
-      description:
-        "Digital recipe organization and meal planning application for home cooks.",
-      image:
-        "https://img.freepik.com/free-vector/cooking-concept-illustration_114360-1896.jpg",
-      category: "mobile",
-      tags: ["Cooking", "Mobile App", "Organization"],
-      link: "https://www.paprikaapp.com",
-    },
-    {
-      title: "Local Farmers Market",
-      description:
-        "Platform connecting local farmers with consumers for fresh produce delivery.",
-      image:
-        "https://img.freepik.com/free-vector/organic-farming-concept-illustration_114360-9429.jpg",
-      category: "web",
-      tags: ["Agriculture", "Web App", "Local Food"],
-      link: "https://www.localfarmmarkets.org",
-    },
-    {
-      title: "Law Firm Portfolio",
-      description:
-        "Professional law firm website showcasing legal services and expertise areas.",
-      image:
-        "https://img.freepik.com/free-vector/law-firm-concept-illustration_114360-8353.jpg",
-      category: "website",
-      tags: ["Legal", "Professional Services", "Portfolio"],
-      link: "https://www.smithlawgroup.com",
-    },
-    {
-      title: "Real Estate Listings",
-      description:
-        "Property listing website with virtual tours and agent contact features.",
-      image:
-        "https://img.freepik.com/free-vector/real-estate-searching-concept-illustration_114360-1725.jpg",
-      category: "website",
-      tags: ["Real Estate", "Property Listings", "Virtual Tours"],
-      link: "https://www.cityhomerealty.com",
-    },
-    {
-      title: "Travel Agency",
-      description:
-        "Travel agency website with tour packages, booking system, and travel guides.",
-      image:
-        "https://img.freepik.com/free-vector/travel-agency-concept-illustration_114360-3843.jpg",
-      category: "website",
-      tags: ["Travel", "Tourism", "Booking"],
-      link: "https://www.wanderlusttrips.com",
-    },
-    {
-      title: "Pet Veterinary Clinic",
-      description:
-        "Veterinary clinic website with pet care services and appointment scheduling.",
-      image:
-        "https://img.freepik.com/free-vector/vet-concept-illustration_114360-3893.jpg",
-      category: "website",
-      tags: ["Veterinary", "Pet Care", "Medical"],
-      link: "https://www.caringpawsvet.com",
-    },
-    {
-      title: "Local Church",
-      description:
-        "Church website with service times, events calendar, and community outreach programs.",
-      image:
-        "https://img.freepik.com/free-vector/church-concept-illustration_114360-4223.jpg",
-      category: "website",
-      tags: ["Religious", "Community", "Events"],
-      link: "https://www.gracecommunity.org",
-    },
-    {
-      title: "Art Gallery",
-      description:
-        "Art gallery website showcasing exhibitions, artists, and online art sales.",
-      image:
-        "https://img.freepik.com/free-vector/art-gallery-concept-illustration_114360-5525.jpg",
-      category: "website",
-      tags: ["Art", "Gallery", "Exhibition"],
-      link: "https://www.modernartspace.com",
-    },
-    {
-      title: "Family Counseling",
-      description:
-        "Counseling practice website with therapy services and resource materials.",
-      image:
-        "https://img.freepik.com/free-vector/psychologist-concept-illustration_114360-2141.jpg",
-      category: "website",
-      tags: ["Counseling", "Therapy", "Mental Health"],
-      link: "https://www.familyhealingcenter.com",
-    },
-    {
-      title: "Digital Marketing Agency",
-      description:
-        "Marketing agency website showcasing services, case studies, and client testimonials.",
-      image:
-        "https://img.freepik.com/free-vector/digital-marketing-concept-illustration_114360-7493.jpg",
-      category: "website",
-      tags: ["Marketing", "Agency", "Digital"],
-      link: "https://www.digitalgrowthhub.com",
-    },
-  ];
+  const portfolioItems = PORTFOLIO_PROJECTS;
 
   const filteredItems =
     activeFilter === "all"
-      ? portfolioItems.filter(item => 
-          item.title !== "Local Guide Explorer" && 
-          item.title !== "Art Gallery"
-        )
-      : portfolioItems.filter((item) => 
-          item.category === activeFilter && 
-          item.title !== "Local Guide Explorer" && 
-          item.title !== "Art Gallery"
-        );
+      ? portfolioItems
+      : portfolioItems.filter((item) => item.category === activeFilter);
 
   return (
     <div className="min-h-screen bg-white">
@@ -381,7 +123,7 @@ export default function Work() {
               Featured Projects
             </h2>
             <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-              Each project represents our commitment to excellence and innovation in digital solutions.
+              {portfolioItems.length} live client sites — click any card to visit the deployed project.
             </p>
           </motion.div>
 
@@ -392,7 +134,7 @@ export default function Work() {
             <AnimatePresence mode="sync">
               {filteredItems.map((item, index) => (
                 <motion.div
-                  key={item.title}
+                  key={item.slug}
                   layout
                   initial={{ opacity: 0, y: 30, scale: 0.95 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -408,17 +150,25 @@ export default function Work() {
                     y: -8,
                     transition: { duration: 0.2 }
                   }}
-                  onClick={() => window.open(item.link, "_blank")}
-                  className="group relative bg-white rounded-3xl shadow-xl overflow-hidden cursor-pointer border border-gray-100 hover:border-[#58cea4]/30"
+                  className="group relative bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100 hover:border-[#58cea4]/30"
                 >
+                  <a
+                    href={item.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block"
+                    aria-label={`Visit ${item.title} live site`}
+                  >
                   {/* Enhanced Image Container */}
-                  <div className="relative aspect-w-16 aspect-h-10 bg-gradient-to-br from-gray-100 to-gray-200 overflow-hidden">
+                  <div className="relative h-52 sm:h-56 bg-gray-100 overflow-hidden">
                     <Image
                       src={item.image}
-                      alt={item.title}
-                      width={400}
-                      height={250}
-                      className="object-cover w-full h-full transform group-hover:scale-110 transition-transform duration-700 ease-out"
+                      alt={`${item.title} — DigiSense client project`}
+                      width={800}
+                      height={500}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      unoptimized
+                      className="object-cover object-top w-full h-full transform group-hover:scale-105 transition-transform duration-700 ease-out"
                     />
                     
                     {/* Overlay Effects */}
@@ -504,9 +254,10 @@ export default function Work() {
                       </div>
                     </motion.div>
                   </div>
+                  </a>
                   
                   {/* Decorative Elements */}
-                  <div className="absolute -bottom-2 -right-2 w-20 h-20 bg-gradient-to-br from-[#58cea4]/10 to-[#3b82f6]/10 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl" />
+                  <div className="absolute -bottom-2 -right-2 w-20 h-20 bg-gradient-to-br from-[#58cea4]/10 to-[#3b82f6]/10 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl pointer-events-none" />
                 </motion.div>
               ))}
             </AnimatePresence>
@@ -549,7 +300,7 @@ export default function Work() {
             
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               {[
-                { number: "55+", label: "Projects Completed", icon: "🚀" },
+                { number: `${portfolioItems.length}+`, label: "Live Client Sites", icon: "🚀" },
                 { number: "98%", label: "Client Satisfaction", icon: "⭐" },
                 { number: "24/7", label: "Support Available", icon: "🛠️" },
                 { number: "5+", label: "Years Experience", icon: "🏆" },

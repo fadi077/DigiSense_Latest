@@ -9,6 +9,7 @@ import OurWork from './components/OurWork';
 import FAQ from './components/FAQ';
 import Stats from './components/Stats';
 import Process from './components/Process';
+import GlobalReachSection from './components/GlobalReachSection';
 
 export const metadata: Metadata = {
   title: 'Home - Premier Digital Marketing & Web Development Services',
@@ -32,6 +33,7 @@ export default function Home() {
       <FiverrProfileSection />
       <Development />
       <OurWork />
+      <GlobalReachSection />
       <Process />
       <Industries />
       <Feedback />

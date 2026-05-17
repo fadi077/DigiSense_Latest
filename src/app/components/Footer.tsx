@@ -6,9 +6,13 @@ import { motion } from 'framer-motion';
 import {
   FaWhatsapp,
   FaEnvelope,
-  FaMapMarkerAlt,
   FaPhone,
 } from 'react-icons/fa';
+import {
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_TEL_URL,
+  CONTACT_WHATSAPP_URL,
+} from '@/lib/contact';
 
 export default function Footer() {
    
@@ -86,15 +90,6 @@ export default function Footer() {
                 </div>
                 <span>contact@digisense.tech</span>
               </motion.a>
-              <motion.div
-                className="flex items-center space-x-3 text-gray-300 group"
-                whileHover={{ x: 5 }}
-              >
-                <div className="w-10 h-10 bg-[#3b82f6]/20 rounded-lg flex items-center justify-center group-hover:bg-[#3b82f6]/30 transition-colors">
-                  <FaMapMarkerAlt className="text-[#3b82f6]" />
-                </div>
-                <span>715/M Block Farid Town, Sahiwal, Punjab</span>
-              </motion.div>
             </div>
           </motion.div>
 
@@ -103,18 +98,18 @@ export default function Footer() {
             <h3 className="text-2xl font-bold text-white mb-6">Contact</h3>
             <div className="space-y-4">
               <motion.a
-                href="tel:+923038087433"
+                href={CONTACT_TEL_URL}
                 className="flex items-center space-x-3 text-gray-300 hover:text-[#58cea4] transition-colors group"
                 whileHover={{ x: 5 }}
               >
                 <div className="w-10 h-10 bg-[#58cea4]/20 rounded-lg flex items-center justify-center group-hover:bg-[#58cea4]/30 transition-colors">
                   <FaPhone className="text-[#58cea4]" />
                 </div>
-                <span>Pak: +923038087433</span>
+                <span>{CONTACT_PHONE_DISPLAY}</span>
               </motion.a>
                
               <motion.a
-                href="https://wa.me/923038087433"
+                href={CONTACT_WHATSAPP_URL}
                 className="flex items-center space-x-3 px-4 py-3 bg-gradient-to-r from-[#58cea4] to-[#3b82f6] text-white rounded-lg hover:from-[#58cea4]/80 hover:to-[#3b82f6]/80 transition-all shadow-lg group"
                 whileHover={{ scale: 1.02, y: -2 }}
               >

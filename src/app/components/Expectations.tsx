@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { FiUsers, FiCheckCircle, FiGlobe, FiCode } from 'react-icons/fi';
+import { CONTACT_WHATSAPP_URL } from '@/lib/contact';
 
 // Animation variants
 const containerVariants = {
@@ -209,7 +210,7 @@ export default function Expectations() {
                 and drive growth for your business.
               </motion.p>
               <motion.a
-                href="https://wa.me/923038087433"
+                href={CONTACT_WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.05 }}
